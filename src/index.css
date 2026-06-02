@@ -1,0 +1,608 @@
+/* BNI */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= BASE ================= */
+@layer base {
+  :root {
+    /* =====================================
+   BNI PREMIUM CRICKET THEME
+===================================== */
+
+    /* MAIN BACKGROUND */
+    --background: 35 32% 91%;
+    --foreground: 30 12% 18%;
+
+    /* PREMIUM CREAM */
+    --bni-cream: #F8F8F8;
+
+    /* PRIMARY SCANDAL RED */
+    --primary: 356 82% 39%;
+    --primary-foreground: 0 0% 100%;
+
+    /* CHARCOAL BLACK */
+    --secondary: 20 16% 12%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* ACCENT RED */
+    --accent: 358 77% 56%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Error */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Muted */
+    --muted: 210 14% 96%;
+    --muted-foreground: 30 10% 40%;
+
+    /* Borders */
+    --border: 210 14% 89%;
+    --input: 210 14% 89%;
+    --ring: 244 40% 28%;
+
+    --radius: 0.75rem;
+
+    /* Finance Colors */
+    --finance-primary: 244 40% 28%;
+    --finance-accent: 6 90% 51%;
+    --finance-dark: 210 29% 24%;
+    --finance-light: 210 14% 89%;
+    --finance-success: 142 71% 45%;
+    --finance-gold: 45 93% 47%;
+
+    /* IPL aliases preserved */
+    --ipl-navy: hsl(var(--primary));
+    --ipl-gold: hsl(var(--finance-gold));
+    --ipl-red: hsl(var(--accent));
+    --ipl-green: hsl(var(--finance-success));
+    --ipl-surface: hsl(var(--card));
+
+    /* ================================
+   SCANDAL RED PREMIUM COLORS
+================================= */
+
+    --scandal-red: #682994;
+    --scandal-red-bright: #682994;
+    --scandal-red-deep: #3F0470;
+
+    --broadcast-black: #0c0a0a;
+    --broadcast-charcoal: #1a1413;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply antialiased bg-background text-foreground font-body;
+
+    background-color: #F8F8F8;
+
+    color: #1a1413;
+  }
+
+  .with-side-pattern {
+    background-image: url('./assets/side-pattern-dark.svg'), url('./assets/side-pattern-dark.svg');
+    background-position: left top, right top;
+    background-repeat: repeat-y, repeat-y;
+    background-size: 350px auto, 350px auto;
+  }
+
+  .with-side-pattern-light {
+    background-image: url('./assets/side-pattern-light.svg'), url('./assets/side-pattern-light.svg');
+    background-position: left top, right top;
+    background-repeat: repeat-y, repeat-y;
+    background-size: 350px auto, 350px auto;
+  }
+}
+
+/* ================= UTILITIES ================= */
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #a67c00 0%, #f0c040 50%, #fffdf5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(
+      145deg,
+      #ffffff 0%,
+      rgba(240, 192, 64, 0.1) 100%
+    );
+  }
+
+  .glow-gold {
+    box-shadow:
+      0 0 14px rgba(240, 192, 64, 0.55),
+      0 0 32px rgba(240, 192, 64, 0.25);
+  }
+
+  /* Card panels — white base with gold border */
+  .gold-panel {
+    @apply border rounded-xl bg-gradient-card;
+    border-color: rgba(166, 124, 0, 0.22);
+    box-shadow:
+      0 4px 20px rgba(28, 22, 0, 0.1),
+      0 1px 4px rgba(28, 22, 0, 0.06);
+  }
+
+  /* Primary button — vivid gold */
+  .gold-button {
+    @apply font-semibold text-white transition rounded-lg;
+    background: linear-gradient(135deg, #a67c00 0%, #f0c040 100%);
+    padding: 10px 22px;
+    box-shadow: 0 4px 16px rgba(166, 124, 0, 0.4);
+    color: #1a1200;
+  }
+  .gold-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(166, 124, 0, 0.5);
+    filter: brightness(1.06);
+  }
+
+  /* Outline button */
+  .gold-outline-button {
+    @apply font-semibold transition border rounded-lg;
+    border-color: rgba(166, 124, 0, 0.45);
+    color: #a67c00;
+    padding: 9px 22px;
+    background: rgba(240, 192, 64, 0.06);
+  }
+  .gold-outline-button:hover {
+    background: rgba(240, 192, 64, 0.14);
+    border-color: #a67c00;
+  }
+
+  .font-premium {
+    font-family: "Bebas Neue", "Oswald", "Teko", sans-serif;
+    letter-spacing: 0.035em;
+    font-weight: 600;
+  }
+
+  /* Live pulse */
+  @keyframes live-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+  .live-pulse {
+    animation: live-pulse 1.4s ease-in-out infinite;
+  }
+
+  /* Fade up */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-up {
+    animation: fade-up 0.4s ease-out both;
+  }
+
+  /* VS clash */
+  @keyframes vs-clash {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.3);
+      text-shadow: 0 0 20px rgba(240, 192, 64, 0.9);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  .animate-vs-clash {
+    animation: vs-clash 0.5s ease-out both;
+  }
+
+  @keyframes team-left {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes team-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  .animate-team-left {
+    animation: team-left 0.4s ease forwards;
+  }
+  .animate-team-right {
+    animation: team-right 0.4s ease forwards;
+  }
+
+  @keyframes float-gentle {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  .animate-float-gentle {
+    animation: float-gentle 3s ease-in-out infinite;
+  }
+
+  /* Shimmer */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Spin */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .spin {
+    animation: spin 0.8s linear infinite;
+  }
+
+  /* ── Spinner Reveal Module ── */
+  .font-fixture {
+    font-family: "Teko", "Oswald", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .kinetic-segment {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .kinetic-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.88) rotate(3deg);
+    animation: kinetic-rise 720ms cubic-bezier(0.2, 0.82, 0.22, 1) forwards;
+    animation-delay: var(--kt-delay, 0ms);
+    will-change: transform, opacity;
+  }
+
+  .kinetic-meta {
+    font-family: "Oswald", "Teko", sans-serif;
+    font-size: 0.68em;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: rgba(var(--text-main-rgb), 0.76);
+  }
+
+  .kinetic-team-home,
+  .kinetic-team-away {
+    font-family: "Oswald", "Teko", sans-serif;
+    font-size: 0.98em;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    color: rgba(var(--text-main-rgb), 0.76);
+    text-shadow: 0 3px 10px rgba(var(--dark-surface-rgb), 0.14);
+  }
+
+  .kinetic-team-home .kinetic-char {
+    animation-name: kinetic-slam-left;
+  }
+
+  .kinetic-team-away .kinetic-char {
+    animation-name: kinetic-slam-right;
+  }
+
+  .kinetic-vs {
+    font-family: "Oswald", "Teko", sans-serif;
+    font-size: 0.74em;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--primary-rgb));
+    text-shadow:
+      0 0 14px rgba(var(--primary-light-rgb), 0.45),
+      0 2px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .kinetic-vs .kinetic-char {
+    animation-name: kinetic-flash;
+  }
+
+  .matchup-pop-hold {
+    border-radius: 0.4rem;
+    background: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(var(--primary-light-rgb), 0.18)
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 6px 18px rgba(var(--dark-surface-rgb), 0.12);
+  }
+
+  .animate-fixture-pop-spotlight {
+    animation: fixture-pop-spotlight 860ms cubic-bezier(0.18, 0.84, 0.24, 1)
+      both;
+  }
+
+  @keyframes kinetic-rise {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0) scale(0.88) rotate(3deg);
+      filter: blur(6px);
+    }
+    60% {
+      opacity: 1;
+      transform: translate3d(0, -4px, 0) scale(1.05) rotate(-1deg);
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes kinetic-slam-left {
+    0% {
+      opacity: 0;
+      transform: translate3d(-28px, 18px, 0) scale(0.82) rotate(-8deg);
+      filter: blur(8px);
+    }
+    62% {
+      opacity: 1;
+      transform: translate3d(4px, -3px, 0) scale(1.08) rotate(1deg);
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes kinetic-slam-right {
+    0% {
+      opacity: 0;
+      transform: translate3d(28px, 18px, 0) scale(0.82) rotate(8deg);
+      filter: blur(8px);
+    }
+    62% {
+      opacity: 1;
+      transform: translate3d(-4px, -3px, 0) scale(1.08) rotate(-1deg);
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes kinetic-flash {
+    0% {
+      opacity: 0;
+      transform: scale(0.3) rotate(-14deg);
+      filter: blur(8px);
+    }
+    45% {
+      opacity: 1;
+      transform: scale(1.28) rotate(6deg);
+      filter: blur(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes fixture-pop-spotlight {
+    0% {
+      opacity: 0;
+      transform: perspective(1000px) rotateX(16deg) scale(0.92);
+      box-shadow:
+        0 0 0 rgba(var(--dark-surface-rgb), 0),
+        inset 0 1px 0 rgba(255, 255, 255, 0);
+    }
+    55% {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(-4deg) scale(1.02);
+      box-shadow:
+        0 18px 34px rgba(var(--dark-surface-rgb), 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    100% {
+      opacity: 1;
+      transform: perspective(1000px) rotateX(0) scale(1);
+      box-shadow:
+        0 10px 24px rgba(var(--dark-surface-rgb), 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        inset 0 -10px 20px rgba(var(--dark-surface-rgb), 0.16);
+    }
+  }
+  /* =========================================================
+   SCANDAL RED PREMIUM UTILITIES
+========================================================= */
+
+  .text-gradient-scandal {
+    background: linear-gradient(135deg, #682994 0%, #682994 50%, #3F0470 100%);
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glow-scandal {
+    box-shadow:
+      0 0 18px rgba(230, 57, 70, 0.45),
+      0 0 38px rgba(179, 18, 23, 0.25);
+  }
+
+  .glow-scandal-strong {
+    box-shadow:
+      0 0 22px rgba(230, 57, 70, 0.65),
+      0 0 60px rgba(179, 18, 23, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* =========================================================
+   PREMIUM BROADCAST PANEL
+========================================================= */
+
+  .scandal-panel {
+    @apply rounded-2xl;
+
+    background: linear-gradient(160deg, #15100f 0%, #0c0a0a 100%);
+
+    border: 1px solid rgba(179, 18, 23, 0.35);
+
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* =========================================================
+   ANIMATED EDGE
+========================================================= */
+
+  .scandal-edge {
+    background: linear-gradient(135deg, #682994, #1a1413, #682994, #3F0470);
+
+    background-size: 200% 200%;
+    animation: scandal-edge-flow 6s ease infinite;
+  }
+
+  @keyframes scandal-edge-flow {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* =========================================================
+   STADIUM LIGHT SWEEP
+========================================================= */
+
+  @keyframes spotlight-sweep {
+    0% {
+      transform: translateX(-120%) rotate(12deg);
+      opacity: 0;
+    }
+
+    50% {
+      opacity: 0.6;
+    }
+
+    100% {
+      transform: translateX(120%) rotate(12deg);
+      opacity: 0;
+    }
+  }
+
+  .spotlight-sweep {
+    animation: spotlight-sweep 2.4s ease-in-out infinite;
+  }
+
+  /* =========================================================
+   FLOATING AMBIENT
+========================================================= */
+
+  @keyframes ambient-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+
+  .animate-ambient-float {
+    animation: ambient-float 5s ease-in-out infinite;
+  }
+
+  /* =====================================
+   BNI PREMIUM UTILITIES
+===================================== */
+
+  .bni-panel {
+    background: linear-gradient(160deg, #15100f 0%, #0c0a0a 100%);
+
+    border: 1px solid rgba(179, 18, 23, 0.24);
+
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    border-radius: 1.25rem;
+  }
+
+  .bni-red-glow {
+    box-shadow:
+      0 0 20px rgba(230, 57, 70, 0.18),
+      0 0 45px rgba(179, 18, 23, 0.1);
+  }
+
+  .text-bni-red {
+    color: #682994;
+  }
+
+  .text-bni-charcoal {
+    color: #1a1413;
+  }
+
+  .bg-bni-cream {
+    background: #F8F8F8;
+  }
+}
+
+/* ================= REDUCE MOTION ================= */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

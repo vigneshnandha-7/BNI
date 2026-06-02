@@ -1,0 +1,13 @@
+<svg width="300" height="600" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#ffffff" opacity="0.12" stroke-width="35" stroke-linecap="round">
+    <!-- Large swirl 1 -->
+    <path d="M 100 80 C 280 50, 320 280, 180 320 C 50 360, 20 180, 120 160 C 190 145, 210 230, 160 250" />
+    <!-- Large swirl 2 -->
+    <path d="M 0 550 C 80 450, 250 450, 280 550 C 310 650, 150 700, 80 620 C 30 560, 50 500, 90 500" />
+    <!-- Small accent shapes -->
+    <path d="M 280 20 C 220 100, 150 50, 120 -20" stroke-width="20" />
+    <circle cx="240" cy="420" r="18" fill="#ffffff" stroke="none" />
+    <circle cx="40" cy="60" r="12" fill="#ffffff" stroke="none" />
+    <path d="M -20 250 C 20 280, 50 350, 0 380" stroke-width="20" />
+  </g>
+</svg>
